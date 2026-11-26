@@ -51,25 +51,27 @@ filas<-  1|4 5 6
 */        
     }
 
-    void imprimir() const {
+    void imprimir() const { // solo vamos a imprimir no modificar ningun valor
 
         for (int i = 0; i < 3; i++)
-        {
+        {//fors para recorrer nuestra matriz
             for (int j = 0; j < 3; j++)
             {
                 if (matriz[i][j] == 0)
                 {
-                    cout << "_ ";
+                    cout << "_ "; // para imrimir el hueco donde no va ningun numero  
 
                 } else{
-                    cout << matriz [i][j] << " ";
+                    cout << matriz [i][j] << " "; // si no imrpimir el numero que este 
                 }
-                cout << ":::::\n";
             }
-            
+            cout << "\n";
         }
         
+        cout << ":::::\n";
+
     }
+
 // revisamos el cuadrito que selecciono el jugador que quiere mover 
     bool moverCuadrito(int fila_Cuadrito, int columna_Cuadrito){
     // en esta funcion se confirma si se pudo mover el cuadrito o no 
@@ -84,12 +86,61 @@ filas<-  1|4 5 6
 
     }
 
+    // confirmacion para verificar que el cuadrito que se selecciono esta arriba abajo izquiera o derecha 
+    // es decir que a fuerza sea uno de los que estan junto al hueco para ver si es valido que se pueda mover 
+
+    
     bool esta_Arriba = (fila_Cuadrito == fila_con_cero - 1 && columna_Cuadrito == columna_con_cero);
     bool esta_Abajo = (fila_Cuadrito == fila_con_cero + 1 && columna_Cuadrito == columna_con_cero);
     bool esta_Izquierda = (fila_Cuadrito == fila_con_cero && columna_Cuadrito == columna_con_cero - 1);
     bool esta_Derecha = (fila_Cuadrito == fila_con_cero && columna_Cuadrito == columna_con_cero + 1);
 
+    // si cumple cualquiera de las condiciones arriba entonces si se puede mover el fila_Cuadrito
+
+    if (esta_Arriba|| esta_Abajo || esta_Izquierda || esta_Derecha)
+    {
+        // asignamos el numero que seleccionamos en donde estaba vacio
+        matriz[fila_con_cero][columna_con_cero] = matriz[fila_Cuadrito][columna_Cuadrito];
+        // y reemplazamos con cero al cuadrito que tenia numero 
+        matriz[fila_Cuadrito][columna_Cuadrito] = 0;
+        //Actualizar las coordenadas de donde se encuentra el cuadrito vacio 
+        fila_con_cero = fila_Cuadrito;
+        columna_con_cero = columna_Cuadrito;
+        return true;
+
+    } // si no se cumple entonces no hay que mover nada 
+    
+
     }
     
+
+    bool matriz_solucionada() const{
+
+        int meta[3][3]{ // matriz correcta 
+
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 0},
+
+        };
+
+        for (int i = 0; i < 3; i++) //fors para recorrer lasmatrices 
+        // e ir comparando si estan bien cuadro por cuadro 
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                if (matriz[i][j] != meta[i][j])  
+                //si son diferentes automaticamente retornar que pues no son iguales 
+
+                {
+                    return false;
+                }
+                
+            }
+            
+        }
+        
+    }
 };
+
 
