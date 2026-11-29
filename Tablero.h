@@ -11,7 +11,7 @@ class Tablero
 {
 private:
     // Tablero que sera de 3 x 3
-    int matriz[3][3];
+    int matriz[3][3];//✖️👁️ no ven mi matriz xd 
     // mi fila con el cero 
     int fila_con_cero;
     // mi columna con cero 
@@ -51,9 +51,10 @@ filas<-  1|4 5 6
 
 */        
     }
-
-int get_Valor(int fila, int columna) const {
-
+                                //sin modificar
+int get_Valor(int fila, int columna) const { //sirve como un intermediario para acceder alos valores de la matriz
+// funcion para obtener  los valores de la matriz para el tablero 
+// y saber que numero dibujar 
         return matriz[fila][columna];
 }
 
@@ -154,10 +155,10 @@ void revolver(int numero_de_movimientos = 40){
         // indicandonos la direccion del movimiento aleatorio 
         int numero_aleatorio = rand() %4; // numero aleatorio del 0 al 3 para la direccion
         // posicion del caudro de al lado que queremos mover 
-        int nueva_Fila = fila_con_cero + mover_Fila[numero_aleatorio];
+        int nueva_Fila = fila_con_cero + mover_Fila[numero_aleatorio]; // para saber las coordenadas del cuadrito vecino 
         int nueva_Columna = columna_con_cero + mover_columna[numero_aleatorio];
         
-        // verificamos que se movio el cuadrito o no 
+        // verificamos que se movio el cuadrito o no con la funcion de mover cadrito 
         if (moverCuadrito(nueva_Fila, nueva_Columna) == true)
         {
             movimientos_realizados ++;
@@ -169,6 +170,7 @@ void revolver(int numero_de_movimientos = 40){
 
 }//:::::::::::::::::::::::::::::::::::::::::::::::::::
 
+// funcion para el modo automatico o estandar 
     bool matriz_solucionada() const{ 
         //compara a cada rato si la 
         //matriz que acomoda el jugador es igual a la matriz meta
@@ -204,19 +206,46 @@ void revolver(int numero_de_movimientos = 40){
     }
 
 
-    string convertir_A_texto() const {
-        string texto = "";
+    string convertir_A_texto() const { // convertir a texto los numeros 
+        //recuerda combinaciones de acomodo del tablero 
+        //para que no los repita 
+        string texto = "";//guardamos las combinaciones 
 
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < 3; i++) //recorremos la matriz
         {
-            for (int j = 0; j < 3; j++)
+            for (int j = 0; j < 3; j++)//recorremos la matriz
             {
                 texto = texto + to_string(matriz[i][j]);
+                // convertimos de numero a texto y lo guardamos y acumulamos 
             }
             
         }
         
-        return texto;
+        return texto; // y regresamos la combinacion
+    }
+
+    // :::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.
+    // PARA MODO INTELIGENTE 
+    // funcion para comparar cualquier combinacion que el ususario pudo haber metido 
+    // entonces si metio una combinacion random aqui la comparamos a ver si es igual a la combinacion que metio el ususario  
+
+    bool comparar_Combinacion_del_usuario(const Tablero& tablero_diferente) const{
+
+        for (int i = 0; i < 3; i++) // para recorrer el tablero 
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                if (matriz[i][j] != tablero_diferente.get_Valor(i,j))
+                {//si es diferente un cuadro entonces retornar falso 
+                    return false;
+                }
+                
+            }
+            
+        }
+        
+        return true;
+
     }
 };
 
