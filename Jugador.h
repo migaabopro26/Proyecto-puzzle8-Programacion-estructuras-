@@ -96,10 +96,11 @@ public:
 
         // ordenamos lista de puntajes 
 
+        int total = lista_de_jugadores.size();
         
-        for (int i = 0; i < lista_de_jugadores.size()-1 ; i++) // con metodo de burbuja 
+        for (int i = 0; i < total-1 ; i++) // con metodo de burbuja 
         {
-            for (int j = 0; j < lista_de_jugadores.size()-i -1 ; j++)
+            for (int j = 0; j < total -i -1 ; j++)
             {
                 if (lista_de_jugadores[j].get_Puntaje_del_jugador() < lista_de_jugadores[j +1].get_Puntaje_del_jugador())
                 {//si el puntaje del jugador actual [j] es menor al siguiente [j +1] los reemplazamos uno con el otro 
