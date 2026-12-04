@@ -1,0 +1,5 @@
+# Carpetas y archivos que genera Qt Creator al compilar (no se suben)
+build/
+.qtcreator/
+*.user
+*.exe
