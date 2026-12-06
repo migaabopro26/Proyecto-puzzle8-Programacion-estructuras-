@@ -18,6 +18,11 @@ private:
     int columna_con_cero;
 
 public:
+
+    // construcotr vacio para la funcion de modo juego 
+    Tablero(){
+        // solo es constructor para reservar espacio en memoria 
+    }
     Tablero(int valores[3][3]){ 
     // constructor para crear e inicializar tablero con numeros 
     // y guardar la coordenada por asi decirlo del hueco o del 
