@@ -9,11 +9,57 @@
 
 using namespace std;
 
+struct Nodo // para guardar las jugadas que pueden pasar y cuandos pasos ya llevamos y cuantos faltan 
+// y que coordenadas se movieron 
+// y acomodar los de menor pasos 
+{
+    Tablero copia; //para ver el tablero como se ve en el paso actual 
+    int costo_real; // cuantos movimientos llevamos desde que se empezo 
+    int distancia_de_M; //distancia de manhattan que son los pasos posibles que nos faltan 
+    vector<pair<int, int>> pasos; //vector que guarda dos numeros enteros eso  es un pair 
+    // entonces es un vector de dos numeros en cada espacio para guardar las coordenadas de los cuadritos que se movieron 
+
+    // comparamos dos nodos uno mas que otro usando operator  para wsaber cual 
+    // tiene menos pasos para ganar 
+    bool operator> (const Nodo& nodo_nuevecito) const {
+// pasos que ya hice mas los pasos que me faltan para que me de el esfuerzo total
+        return (costo_real + distancia_de_M) > (nodo_nuevecito.costo_real + nodo_nuevecito.distancia_de_M);
+    }
+    //
+};
+
+
 class Modo_de_Juego //clase papa
 {
 protected:
 
     Tablero actual_Tablero;
+
+    vector<pair<int, int>> algoritmo_del_A_astersico(const Tablero & meta){
+        // hacemos la cola para sacar el nodo que tenga menos peso
+        priority_queue<Nodo, vector<Nodo>, greater <Nodo>> cola;
+
+        set<string> visitados;
+
+        Nodo comienzo;
+        comienzo.copia = actual_Tablero;
+        comienzo.costo_real = 0;
+        comienzo.distancia_de_M = distancia_Manhattab(actual_Tablero, meta);
+
+        cola.push(comienzo);
+        visitados.insert(comienzo.copia.convertir_A_texto());
+
+        // para mirar direcciones 
+        int movimiento_fila[4] = {-1,1,0,0};
+        int movimieno_cola[4] = {0,0,-1,1};
+
+        while (!cola.empty())
+        {
+            
+        }
+        
+
+    }
     
 public:
     //  cuando creamos el modo juego (ya sea inteligente o manual )
@@ -82,11 +128,3 @@ public:
 };
 
 
-struct Nodo
-{
-    Tablero copia; //para ver el tablero como se ve en el paso actual 
-    int costo_real; // cuantos movimientos llevamos desde que se empezo 
-    int distancia_de_M; //distancia de manhattan que son los pasos posibles que nos faltan 
-    vector<pair<int, int>> pasos; //vector que guarda dos numeros enteros eso  es un pair 
-    // entonces es un vector de dos numeros en cada espacio para guardar las coordenadas de los cuadritos que se movieron 
-};
