@@ -17,8 +17,8 @@ public:
 // Constructor del objeto tipo Jugador que recibe el nombre y el puntaje de los jugadores
     Jugador(string nombre_Del_Jugador, int puntaje_Del_Jugador ){
 
-        nombre_Del_Jugador = nombre;
-        puntaje_Del_Jugador = puntaje;
+        nombre = nombre_Del_Jugador;
+        puntaje = puntaje_Del_Jugador;
     }
 
 // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::

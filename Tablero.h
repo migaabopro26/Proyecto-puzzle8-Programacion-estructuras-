@@ -266,7 +266,7 @@ void revolver(int numero_de_movimientos = 40){
             fila ++ ; // abajo 
         }
 
-        if (direccion  == 'a' || direccion == 'S')
+        if (direccion  == 'a' || direccion == 'A')
         {
             columna --; //Izquierda
         }
