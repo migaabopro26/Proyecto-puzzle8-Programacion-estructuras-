@@ -16,7 +16,7 @@ struct Nodo // para guardar las jugadas que pueden pasar y cuandos pasos ya llev
     Tablero copia; //para ver el tablero como se ve en el paso actual 
     int costo_real; // cuantos movimientos llevamos desde que se empezo 
     int distancia_de_M; //distancia de manhattan que son los pasos posibles que nos faltan 
-    vector<pair<int, int>> pasos; //vector que guarda dos numeros enteros eso  es un pair 
+    string pasos; //vector que guarda dos numeros enteros eso  es un pair 
     // entonces es un vector de dos numeros en cada espacio para guardar las coordenadas de los cuadritos que se movieron 
 
     // comparamos dos nodos uno mas que otro usando operator  para wsaber cual 
@@ -35,30 +35,84 @@ protected:
 
     Tablero actual_Tablero;
 
-    vector<pair<int, int>> algoritmo_del_A_astersico(const Tablero & meta){
-        // hacemos la cola para sacar el nodo que tenga menos peso
-        priority_queue<Nodo, vector<Nodo>, greater <Nodo>> cola;
+    string algoritmo_A(Tablero meta){ // da pistas en el modo manual dando la primera letra 
+        // y /o resuelve todo el juego pero nada mas en el modo inteligente 
+        // nuestra cola de pririoridad con menos esfuerzo
+        priority_queue<Nodo, vector <Nodo>, greater<Nodo>> cola;
+        // y donde lo vamos a anotar los tableros que ya se visitaron 
+        set<string> combinaciones_visitadas;
 
-        set<string> visitados;
-
+        // armmos donde este el tablero actual 
         Nodo comienzo;
         comienzo.copia = actual_Tablero;
+        // abrimos la copia para ver el tablero actual 
         comienzo.costo_real = 0;
-        comienzo.distancia_de_M = distancia_Manhattab(actual_Tablero, meta);
+        // cual es el esfuerzo
+        comienzo.distancia_de_M = distancia_Manhattab(actual_Tablero,meta);
+        comienzo.pasos = "";
 
+        // metemos el iniciio a la cola 
         cola.push(comienzo);
-        visitados.insert(comienzo.copia.convertir_A_texto());
+        combinaciones_visitadas.insert(comienzo.copia.convertir_A_texto());
 
-        // para mirar direcciones 
-        int movimiento_fila[4] = {-1,1,0,0};
-        int movimieno_cola[4] = {0,0,-1,1};
 
         while (!cola.empty())
         {
+            // vemos quien esta hasta adelante
+            Nodo actual = cola.top();
+
+            // y sacamos a la que ya vamos a revisar 
+            cola.pop();
+
+            // el tablero copia que tenemos ahora es el mismo al del meta usando la funcion pcmparar combinacion 
+            if (actual.copia.comparar_Combinacion_del_usuario(meta))
+            {
+                return actual.pasos;
+            }
+
+        // para probar las teclas 
+        char teclas[4] =  {'w','a','s','d'};
+         
+        // vamos a ir probando una tecla a la vez 
+        for (int  i = 0; i < 4; i++)
+        {
+            char tecla_actual = teclas[i];
+
+            Tablero tablero_nuevo = actual.copia;
+            // tablero auxiliar para pponer los psoibles movimientos 
+
+
+            if (tablero_nuevo.traducir_letra(tecla_actual))
+            {//revisamos si se pudo mover los cuadritos
+
+                string en_texto = tablero_nuevo.convertir_A_texto();
+                // convertir el tavlero auxiliar a texto para buscar si ya esta esa combinacion 
+
+                if (combinaciones_visitadas.count(en_texto) == 0)
+                { //aqui por si no se ha visitado el tablero o esa combinacion 
+                    
+                    combinaciones_visitadas.insert(en_texto);
+                    // y lo guardamos para no olvidar la nueva combinacion 
+
+                    // creamos el nuevo nodo para meterlo a la cola y comparamos si costo y distancia y los pasos 
+                    Nodo siguiente;
+                    siguiente.copia = tablero_nuevo;
+                    siguiente.costo_real = actual.costo_real + 1;
+                    siguiente.distancia_de_M = distancia_Manhattab(tablero_nuevo, meta);
+                    siguiente.pasos = actual.pasos + tecla_actual; //y aqui pegamos la letra nueva de la combinacion 
+
+                    cola.push(siguiente);
+
+                }
+                
+            }
+            
             
         }
-        
 
+        }
+
+        return "";
     }
     
 public:

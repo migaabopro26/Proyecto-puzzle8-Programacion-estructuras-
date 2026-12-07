@@ -252,6 +252,34 @@ void revolver(int numero_de_movimientos = 40){
         return true;
 
     }
+
+    bool traducir_letra(char direccion){
+        int fila = get_Fila_con_cero();
+        int columna = get_columna_con_cero();
+
+        if (direccion == 'w' || direccion == 'W')
+        {
+            fila --; //Arriba 
+        }
+        if (direccion == 's' || direccion == 'S')
+        {
+            fila ++ ; // abajo 
+        }
+
+        if (direccion  == 'a' || direccion == 'S')
+        {
+            columna --; //Izquierda
+        }
+
+        if (direccion == 'd' || direccion == 'D')
+        {
+            columna ++;
+        }
+
+        return moverCuadrito(fila, columna);
+        
+
+    }
 };
 
 
