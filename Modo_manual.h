@@ -1,6 +1,7 @@
 #pragma once 
 #include <iostream>
 #include "Modo_de_Juego.h"
+#include "Jugador.h"
 
 using namespace std;
 
@@ -30,6 +31,21 @@ public:
                 cout << "FELICIDADES " << endl;
                 cout << "Puzzle completado" << endl;
 
+                string nombre_jugador;
+
+                cout << "Ingresa tu nombre (Solo una palabra) para guardar el puntaje: ";
+                cin >> nombre_jugador;
+
+                // mientras menos movimientos mayor puntaje 
+                int puntaje_final = 1000 - (movimientos * 10);
+                if (puntaje_final < 10) {
+                    puntaje_final = 10;
+                }
+
+                Jugador ganador(nombre_jugador,puntaje_final);
+                ganador.salvar_Datos_en_Archivo();
+
+                cout << "Puntaje de: " << puntaje_final << "pts guardado exitosamente " << endl;
                 break;
 
             }
