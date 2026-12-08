@@ -277,8 +277,43 @@ void revolver(int numero_de_movimientos = 40){
         }
 
         return moverCuadrito(fila, columna);
-        
 
+
+    }
+
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // (la pasamos aqui desde el main de consola para que tambien la use la parte grafica)
+    // cuenta cuantos pares de numeros estan "desordenados" (inversiones) ignorando el 0
+    // sirve para saber si un tablero si tiene solucion hacia otra meta
+    int contar_Inversiones() const {
+        int lista[8]; // aqui van los 8 numeros sin el cero en una sola fila
+        int cuantos = 0; // cuantos numeros llevamos metidos en la lista
+
+        for (int i = 0; i < 3; i++) // recorremos la matriz
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                if (matriz[i][j] != 0) // el hueco no cuenta
+                {
+                    lista[cuantos] = matriz[i][j];
+                    cuantos++;
+                }
+            }
+        }
+
+        int inversiones = 0;
+        // comparamos cada numero con los que vienen despues de el
+        for (int i = 0; i < cuantos; i++)
+        {
+            for (int j = i + 1; j < cuantos; j++)
+            {
+                if (lista[i] > lista[j]) // si uno grande va antes que uno chico es una inversion
+                {
+                    inversiones++;
+                }
+            }
+        }
+        return inversiones;
     }
 };
 

@@ -8,7 +8,11 @@ using namespace std;
 class Modo_manual : public Modo_de_Juego
 {
 private:
-    Tablero meta; //es nuestro tablero objetivo al que queremos completar 
+    Tablero meta; //es nuestro tablero objetivo al que queremos completar
+
+    // para la parte grafica: contadores de la partida (en consola se usa la variable local de iniciar)
+    int movimientos_hechos = 0; // cuantas veces movio un cuadrito el jugador
+    int pistas_usadas = 0; // cuantas veces pidio ayuda al A*
 
 
 public:
@@ -102,7 +106,80 @@ public:
         
         
     }
-    
+
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // PUENTES PARA LA PARTE GRAFICA (Qt)
+    // son las mismas acciones que hace iniciar() en consola pero separadas en pedacitos
+    // para que la ventana las llame cuando el jugador hace clic, en vez de usar cin
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+    // revuelve el tablero haciendo movimientos validos (asi siempre tiene solucion)
+    void revolver_Tablero(int numero_de_movimientos){
+        actual_Tablero.revolver(numero_de_movimientos);
+    }
+
+    // cuando el jugador hace clic en un cuadrito: si se pudo mover sumamos un movimiento
+    bool mover_Con_Clic(int fila, int columna){
+        if (actual_Tablero.moverCuadrito(fila, columna))
+        {
+            movimientos_hechos++;
+            return true;
+        }
+        return false; // clic en un cuadrito que no esta junto al hueco
+    }
+
+    // lo mismo pero con las teclas w a s d (mueven el hueco como en consola)
+    bool mover_Con_Tecla(char letra){
+        if (actual_Tablero.traducir_letra(letra))
+        {
+            movimientos_hechos++;
+            return true;
+        }
+        return false; // se topo con la pared
+    }
+
+    // pide la pista al A* y regresa solo la primera letra del camino
+    // si no hay solucion regresa un espacio ' '
+    char pedir_Pista(){
+        string solucion = algoritmo_A(meta);
+        if (solucion.empty())
+        {
+            return ' ';
+        }
+        pistas_usadas++;
+        return solucion[0];
+    }
+
+    // revisa si el tablero ya quedo igual a la meta
+    bool ya_Gano() const {
+        return actual_Tablero.comparar_Combinacion_del_usuario(meta);
+    }
+
+    int get_Movimientos() const { // cuantos movimientos lleva
+        return movimientos_hechos;
+    }
+
+    int get_Pistas_Usadas() const { // cuantas pistas lleva
+        return pistas_usadas;
+    }
+
+    // calcula los puntos segun el nivel (reglas del documento de niveles)
+    // nivel 1: 100 - movimientos - 5 por pista (minimo 10)
+    // nivel 2: 200 - movimientos - 20 por pista - segundos/10 (minimo 20)
+    int calcular_Puntaje(int nivel, int segundos) const {
+        int puntos = 0;
+        if (nivel == 1)
+        {
+            puntos = 100 - movimientos_hechos - 5 * pistas_usadas;
+            if (puntos < 10) {
+                puntos = 10;
+            }
+        } else {
+            puntos = 200 - movimientos_hechos - 20 * pistas_usadas - segundos / 10;
+            if (puntos < 20) {
+                puntos = 20;
+            }
+        }
+        return puntos;
+    }
 };
-
-

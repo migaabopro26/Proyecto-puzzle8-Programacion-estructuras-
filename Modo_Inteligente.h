@@ -61,8 +61,35 @@ public:
     
     cout << "TABLERO TERMINADO EN " << solucion.length() << "PASOS" << endl;
 
-   
+
 }
+
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+    // PUENTES PARA LA PARTE GRAFICA (Qt)
+    // lo mismo que iniciar() pero en pedacitos: la ventana calcula la solucion
+    // y luego va moviendo paso por paso con un QTimer en vez de sleep_for
+    // ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+    // regla de las inversiones: si inicio y meta tienen la misma paridad (los dos par o los dos impar)
+    // si se puede llegar, si no ni el A* lo resuelve
+    bool tiene_Solucion() const {
+        return (actual_Tablero.contar_Inversiones() % 2) == (meta.contar_Inversiones() % 2);
+    }
+
+    // revisa si el tablero ya viene igual a la meta
+    bool ya_Esta_Resuelto() const {
+        return actual_Tablero.comparar_Combinacion_del_usuario(meta);
+    }
+
+    // le pide al A* toda la secuencia de teclas (w a s d) para llegar a la meta
+    string calcular_Solucion(){
+        return algoritmo_A(meta);
+    }
+
+    // mueve el hueco una vez con la letra de la solucion
+    bool hacer_Paso(char tecla){
+        return actual_Tablero.traducir_letra(tecla);
+    }
 
 
 };
