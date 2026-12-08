@@ -13,6 +13,11 @@ private:
 
 public:
 
+// constructor 
+    Modo_manual(int matriz_inicial[3][3], int matriz_meta[3][3]) : Modo_de_Juego(matriz_inicial){
+        meta = Tablero(matriz_meta);
+    }
+
     void iniciar() override {
         int movimientos = 0;
         char opcion;

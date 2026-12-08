@@ -3,7 +3,8 @@
 #include <iostream>
 #include <vector>
 #include <cmath>
-
+#include <string>
+#include <cstdlib>
 using namespace std;
 
 class Tablero
@@ -49,6 +50,22 @@ filas<-  1|4 5 6
         
 
 */        
+    }
+
+    int get_Valor(int fila, int columna) const {
+
+        return matriz[fila][columna];
+    }
+
+    //::::::::::::::::::::::::::::::::::::::::::::::
+    // estas funciones nos dicen en que fila y en que columna se enceuntra el cuadrito con cero
+    // donde esta el hueco
+    int get_Fila_con_cero() const {
+        return fila_con_cero;
+    }
+
+    int get_columna_con_cero() const {
+        return columna_con_cero;
     }
 
     void imprimir() const { // solo vamos a imprimir no modificar ningun valor
@@ -110,11 +127,15 @@ filas<-  1|4 5 6
 
     } // si no se cumple entonces no hay que mover nada 
     
+    return false;
 
     }
     
 
-    bool matriz_solucionada() const{
+    bool matriz_solucionada() const{ 
+        //compara a cada rato si la 
+        //matriz que acomoda el jugador es igual a la matriz meta
+        // y devuelve si es igual o no 
 
         int meta[3][3]{ // matriz correcta 
 
@@ -130,8 +151,8 @@ filas<-  1|4 5 6
             for (int j = 0; j < 3; j++)
             {
                 if (matriz[i][j] != meta[i][j])  
-                //si son diferentes automaticamente retornar que pues no son iguales 
-
+                //si son diferentes automaticamente 
+                // retornar que pues no son iguales 
                 {
                     return false;
                 }
@@ -140,7 +161,12 @@ filas<-  1|4 5 6
             
         }
         
+        return true;
+        // si resulta que los nueve cuadritos son iguales 
+        // entonces el jugador gano y se termina el juego 
     }
+
+
 };
 
 

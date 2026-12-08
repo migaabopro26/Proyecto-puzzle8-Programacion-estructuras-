@@ -1,0 +1,6 @@
+BITACORA Y NOTAS DEL PROYECTO DE PROGRAM Y STRUCT
+
+Función tablero 
+sirve para acomodar los números de la matriz y además poder ubicar en todo momento lo que es el cuadro vacío para poder confirmar si se puede mover al lado o no 
+en todo momento necesitamos saber donde esta el cuadrito vacío 
+para eso es esta función, en donde guardamos las "coordenadas", por así decirlo, en las variables de fila con cero y columna con cero 
